@@ -29,6 +29,10 @@ void printError(__ERROR_CODES code) {
         case -9:
             fprintf(stderr, "Input File type is invalid. Give a .txt, .csv or .md files.\n");
             break;
+        case __MEMORY_OVERFLOWED:
+            fprintf(stderr, "Not enough memory left\n");
+            printf("Error: %s\n", strerror(errno));
+            break;
     }
 
     exit(EXIT_FAILURE);

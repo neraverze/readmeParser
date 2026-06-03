@@ -1,5 +1,52 @@
 #include "readmeParser.h"
 
+char** __CURRENT_FILE = NULL;
+
+// Read and store the entire file into a string array
+void loadInputFile() {
+    FILE *ptr = fopen(__INPUT_FILE_NAME, "r");
+    if (!ptr)
+        printError(__INPUT_FILE_ACCESS_RESTRICTED);
+    
+    char *buffer = (char *) malloc(sizeof(char) * MAX_LEN);
+    if (!buffer)
+        printError(__MEMORY_OVERFLOWED);
+
+    __CURRENT_FILE = (char **) malloc(sizeof(char *) * MAX_LEN);
+    if (!__CURRENT_FILE)
+        printError(__MEMORY_OVERFLOWED);
+
+    // Reading the file line by line
+    while (fgets(buffer, MAX_LEN, ptr) != NULL) {
+        buffer[strcspn(buffer, "\n")] = '\0';
+
+        // Storing the line into current file
+        __CURRENT_FILE[__INPUT_FILE_LENGTH] = (char *) malloc(sizeof(char) * MAX_LEN);
+        strcpy(__CURRENT_FILE[__INPUT_FILE_LENGTH++], buffer);
+    }
+
+    free(buffer);
+    fclose(ptr);
+}
+
+// Unload the file opened
+void unloadInputFile() {
+    for (int i = 0; i < __INPUT_FILE_LENGTH; i++)
+        free(__CURRENT_FILE[i]);
+    
+    free(__CURRENT_FILE);
+}
+
+// For debugging sake
+// Prints the loaded file
+void printLoadedInputFile() {
+    for (int i = 0; i < __INPUT_FILE_LENGTH; i++) {
+        printf("%s\n", __CURRENT_FILE[i]);
+    }
+    printf("Total number of lines: %d\n", __INPUT_FILE_LENGTH);
+}
+
+
 int checkInputFileExists(char *file) {
     // checking the type of file first
     __FILE_TYPES type = fileType(file);

@@ -1,7 +1,10 @@
 #include "readmeParser.h"
 
-char *__INPUT_FILE_NAME = NULL;
-char *__OUTPUT_FILE_NAME = NULL;
+// Memory allocation for the extern variables 
+char* __INPUT_FILE_NAME = NULL;
+char* __OUTPUT_FILE_NAME = NULL;
+__uint128_t __INPUT_FILE_LENGTH = 0;
+
 
 int main(int argc, char **argv) {
 	// operating in different modes based upon the flags given

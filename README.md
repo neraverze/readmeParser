@@ -1,4 +1,4 @@
-# readmeParser is a C CLI tool, built on lines with the actual readme  documentation.
+# readmeParser is a C CLI tool, built on lines with the actual readme documentation.
 
 ## It generates a html out of the given readme file.
 
