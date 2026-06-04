@@ -30,6 +30,10 @@ void convert() {
             continue;
         }
 
+        // Writting the paragraphs by default
+        fprintf(outputFile, "<p>\n");
+        fprintf(outputFile, "%s\n", __CURRENT_FILE[i]);
+        fprintf(outputFile, "</p>\n");
     }
 
     closeOutputFile();
@@ -59,7 +63,7 @@ int encounterLists(int posn) {
         fprintf(outputFile, "<li>%s</li>\n", buffer);
     }
     
-    fprintf(outputFile, "</ul>");
+    fprintf(outputFile, "</ul>\n");
     
     return endIdx + 1;
 }
