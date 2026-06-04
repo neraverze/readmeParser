@@ -8,7 +8,8 @@ OBJ = \
 	$(OBJDIR)/main.o \
 	$(OBJDIR)/files.o \
 	$(OBJDIR)/convert.o \
-	$(OBJDIR)/errors.o 
+	$(OBJDIR)/errors.o \
+	$(OBJDIR)/helpers.o
 
 
 $(BINDDIR)/readmeParser: $(OBJ) | dirs
@@ -26,8 +27,13 @@ $(OBJDIR)/convert.o: src/convert.c include/readmeParser.h | dirs
 $(OBJDIR)/errors.o: src/errors.c include/readmeParser.h | dirs
 	$(CC) $(CFLAGS) -c $< -o $@
 
+$(OBJDIR)/helpers.o: src/helpers.c include/readmeParser.h | dirs
+	$(CC) $(CFLAGS) -c $< -o $@
+
+
 dirs:
 	mkdir -p builds/objects
 
 clean:
 	rm -rf builds
+	rm *.html

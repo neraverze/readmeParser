@@ -62,7 +62,11 @@ extern __uint128_t __INPUT_FILE_LENGTH;
 void convert();
 void printError(__ERROR_CODES);
 void displayHelp();
+
+// Helper String Manipulation functions
 int strip(char**);
+int countHashes(char *);
+void encounterHashes(int, int);
 
 // functions declared in files.c
 int checkInputFileExists(char *file);
