@@ -17,7 +17,8 @@ $ readmeParser -i input.md -o output.html
 ## But can be tweaked with the -o flag
 
 ## Flags
+<list>
 1. -i -> for input files
 2. -o -> for output files
 3. -h -> for help or documentation
-
+</list>

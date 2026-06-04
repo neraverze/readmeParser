@@ -24,12 +24,46 @@ void convert() {
             continue;
         }
 
+        // Handling the ordered lists
+        if (strcmp(__CURRENT_FILE[i], "<list>") == 0) {
+            i = encounterLists(i);
+            continue;
+        }
+
     }
 
     closeOutputFile();
     unloadTemplateFile();
     unloadInputFile();  
 }
+
+
+// Encountered Lists inside the md
+int encounterLists(int posn) {
+    // checking for the end Index
+    int endIdx = 0;
+    for (int i = posn + 1; i < __INPUT_FILE_LENGTH; i++) {
+        if (strcmp(__CURRENT_FILE[i], "</list>") == 0)
+            endIdx = i;
+    }
+    if (!endIdx) {
+        printf("Syntax Error: Missing </list> closing tag at line %d.\n", posn);
+        exit(EXIT_FAILURE);
+    }
+
+    // copying the list
+    fprintf(outputFile, "<ul>\n");
+    for (int i = posn + 1; i < endIdx; i++) {
+        char *buffer = __CURRENT_FILE[i] + 2;
+        strip(&buffer);
+        fprintf(outputFile, "<li>%s</li>\n", buffer);
+    }
+    
+    fprintf(outputFile, "</ul>");
+    
+    return endIdx + 1;
+}
+
 
 // Translates the ``` into code snippets
 int encounterCodeSnippets(int posn) {
