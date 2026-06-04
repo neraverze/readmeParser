@@ -1,8 +1,11 @@
 #include "readmeParser.h"
 
 void convert() {
-    // loading the file
+    // loading the files
     loadInputFile();
-    printLoadedInputFile();
-    unloadInputFile();
+    loadTemplateFile();
+    
+
+    unloadTemplateFile();
+    unloadInputFile();  
 }

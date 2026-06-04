@@ -5,8 +5,10 @@
 #include <string.h>
 #include <stdlib.h>
 #include <errno.h>
+#include <ctype.h>
 
 #define MAX_LEN 1000
+#define START_TOKEN "{% start %}"
 
 // ERROR CODES
 typedef enum {
@@ -19,7 +21,8 @@ typedef enum {
 	__INPUT_FILE_NAME_LIMIT_EXCEEDED = -7,
 	__OUTPUT_FILE_NAME_LIMIT_EXCEEDED = -8,
     __INPUT_FILE_TYPE_INVALID = -9,
-    __MEMORY_OVERFLOWED = -10
+    __MEMORY_OVERFLOWED = -10,
+	__TEMPLATE_FILE_NOT_FOUND = -11
 } __ERROR_CODES;
 
 // EXTENSTION TYPES
@@ -34,9 +37,20 @@ typedef enum {
 // Global Constants
 extern char* __INPUT_FILE_NAME;
 extern char* __OUTPUT_FILE_NAME;
+extern char* __TEMPLATE_FILE_NAME;
 
 // Holds the file data that is given as input
 extern char** __CURRENT_FILE;
+
+// Holds the file data for the template to know exactly where to start editing
+typedef struct {
+	char** data;
+	__uint128_t stop;
+	__uint128_t length;
+} fileData;
+
+// holds the template file data
+extern fileData __TEMPLATE_FILE;
 
 // Holds the total line count of the input file
 extern __uint128_t __INPUT_FILE_LENGTH;
@@ -54,7 +68,10 @@ __FILE_TYPES extensionType(char *location);
 char* positionOfExtension(char *name);
 void loadInputFile();
 void unloadInputFile();
-void printLoadedInputFile();
+void loadTemplateFile();
+void unloadTemplateFile();
+void printLoadedFile(char**, __uint128_t);
+int strip(char**);
 
 
 #endif

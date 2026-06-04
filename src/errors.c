@@ -33,6 +33,9 @@ void printError(__ERROR_CODES code) {
             fprintf(stderr, "Not enough memory left\n");
             printf("Error: %s\n", strerror(errno));
             break;
+        case __TEMPLATE_FILE_NOT_FOUND:
+            fprintf(stderr, "No template file present at static/template.html.\n");
+            break;
     }
 
     exit(EXIT_FAILURE);
@@ -45,4 +48,56 @@ void displayHelp() {
     printf("readmeParser -i input.txt\n");
 
     exit(EXIT_SUCCESS);
+}
+
+
+int strip(char **buffer) {
+    int len = strlen(*buffer);
+
+    // Trimming front white spaces
+    int frontIndex = 0;
+    for (int i = 0; i < len; i++) {
+        if ((*buffer)[i] == ' ') {
+            frontIndex++;
+            continue;
+        }
+        break;
+    }
+
+    if (frontIndex > 0) {
+        char *ptr = *buffer + frontIndex;
+        size_t pos = strlen(ptr) + 1;
+        memmove(*buffer, ptr, pos);
+    }
+
+    // Trimming the end white spaces
+    int backIndex = 0;
+    for (int i = len - 1; i >= 0; i--) {
+        if ((*buffer)[i] == ' ') {
+            backIndex++;
+            continue;
+        }
+        break;
+    }
+
+    (*buffer)[strlen(*buffer) - backIndex] = '\0';
+
+    return strlen(*buffer);
+}
+
+
+// Returns the number of first occurences of stick in line
+int firstOccurences(char *line, char stick) {
+    char c = line[0];
+    int i = 0, counter = 0;
+
+    while ((c = line[i++]) != '\0') {
+        if (c == stick) {
+            counter++;
+            continue;
+        }
+        break;
+    }
+
+    return counter;
 }

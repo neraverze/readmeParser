@@ -1,6 +1,48 @@
 #include "readmeParser.h"
 
 char** __CURRENT_FILE = NULL;
+char* __TEMPLATE_FILE_NAME = "./static/template.html";
+fileData __TEMPLATE_FILE;
+
+// Read the template file and load line by line
+void loadTemplateFile() {
+    __TEMPLATE_FILE.length = 0;
+
+    FILE *ptr = fopen(__TEMPLATE_FILE_NAME, "r");
+    if (!ptr) 
+        printError(__TEMPLATE_FILE_NOT_FOUND);
+    
+    char *buffer = (char *) malloc(sizeof(char) * MAX_LEN);
+    if (!buffer)
+        printError(__MEMORY_OVERFLOWED);
+
+    __TEMPLATE_FILE.data = (char **) malloc(sizeof(char *) * MAX_LEN);
+    if (!__TEMPLATE_FILE.data)
+        printError(__MEMORY_OVERFLOWED);
+    
+    while (fgets(buffer, MAX_LEN, ptr) != NULL) {
+        buffer[strcspn(buffer, "\n")] = '\0';
+
+        // Removing white spaces and omitting blank lines
+        if (!strip(&buffer)) 
+            continue;
+
+        // checking for start token
+        if (strcmp(buffer, START_TOKEN) == 0) {
+            __TEMPLATE_FILE.stop = __TEMPLATE_FILE.length;
+            continue;
+        }
+
+        __TEMPLATE_FILE.data[__TEMPLATE_FILE.length] = (char*) malloc(sizeof(char) * MAX_LEN);
+        if (!__TEMPLATE_FILE.data[__TEMPLATE_FILE.length])
+            printError(__MEMORY_OVERFLOWED);
+        
+        strcpy(__TEMPLATE_FILE.data[__TEMPLATE_FILE.length++], buffer);
+    }
+
+    free(buffer);
+    fclose(ptr);
+}
 
 // Read and store the entire file into a string array
 void loadInputFile() {
@@ -20,6 +62,10 @@ void loadInputFile() {
     while (fgets(buffer, MAX_LEN, ptr) != NULL) {
         buffer[strcspn(buffer, "\n")] = '\0';
 
+        // Removing white spaces and skip lines that are completely white spaces
+        if (!strip(&buffer))
+            continue;
+
         // Storing the line into current file
         __CURRENT_FILE[__INPUT_FILE_LENGTH] = (char *) malloc(sizeof(char) * MAX_LEN);
         strcpy(__CURRENT_FILE[__INPUT_FILE_LENGTH++], buffer);
@@ -29,21 +75,13 @@ void loadInputFile() {
     fclose(ptr);
 }
 
-// Unload the file opened
-void unloadInputFile() {
-    for (int i = 0; i < __INPUT_FILE_LENGTH; i++)
-        free(__CURRENT_FILE[i]);
-    
-    free(__CURRENT_FILE);
-}
-
 // For debugging sake
 // Prints the loaded file
-void printLoadedInputFile() {
-    for (int i = 0; i < __INPUT_FILE_LENGTH; i++) {
-        printf("%s\n", __CURRENT_FILE[i]);
+void printLoadedFile(char **data, __uint128_t max_size) {
+    for (int i = 0; i < max_size; i++) {
+        printf("%s\n", data[i]);
     }
-    printf("Total number of lines: %d\n", __INPUT_FILE_LENGTH);
+    printf("Total number of lines: %d\n", max_size);
 }
 
 
@@ -117,4 +155,19 @@ char* positionOfExtension(char *name) {
     }
 
     return finalLocation;
+}
+
+void unloadTemplateFile() {
+    for (int i = 0; i < __TEMPLATE_FILE.length; i++)
+        free(__TEMPLATE_FILE.data[i]);
+    
+    free(__TEMPLATE_FILE.data);
+}
+
+// Unload the file opened
+void unloadInputFile() {
+    for (int i = 0; i < __INPUT_FILE_LENGTH; i++)
+        free(__CURRENT_FILE[i]);
+    
+    free(__CURRENT_FILE);
 }
