@@ -7,8 +7,10 @@ Since I have used MAX_LEN = 1000 so I have capped that the program should work r
 Also feel free to edit the templates.html file, to get your own stylings. And there should only be on {% start %} with exact spacing present in the file for the start token to function;
 
 
-Usage           
+Usage:           
+```
 $ readmeParser -i input.md -o output.html
+```
 
 ## Allowed input formats are .md, .txt, .csv.
 ## Generates by default output.html

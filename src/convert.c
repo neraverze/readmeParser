@@ -11,15 +11,54 @@ void convert() {
     // Reading the Input File line by line and writting to the output file
     for (__uint128_t i = 0; i < __INPUT_FILE_LENGTH; i++) {
         // Getting the hash count safely constructed
-        int hashCount = countHashes(__CURRENT_FILE[i]);
-        if (hashCount > 0)
+        int hashCount = firstOccurences(__CURRENT_FILE[i], '#', 6);
+        if (hashCount) {
             encounterHashes(hashCount, i);
+            continue;
+        }
         
+        // Handling the code tags
+        int backTickCount = firstOccurences(__CURRENT_FILE[i], '`', 3);
+        if (backTickCount) {
+            i = encounterCodeSnippets(i);
+            continue;
+        }
+
     }
 
     closeOutputFile();
     unloadTemplateFile();
     unloadInputFile();  
+}
+
+// Translates the ``` into code snippets
+int encounterCodeSnippets(int posn) {
+    // calculating the end of the snippets
+    int endIdx = 0;
+    for (int i = posn + 1; i < __INPUT_FILE_LENGTH; i++) {
+        int backTickCount = firstOccurences(__CURRENT_FILE[i], '`', 3);
+        if (backTickCount) {
+            endIdx = i;
+            break;
+        }
+    }
+    if (!endIdx) {
+        printf("Syntax Error: No closing ``` found starting at line %d\n", posn);
+        exit(EXIT_FAILURE);
+    }
+
+    // Printing the wrapper div for the code snippets default styline
+    fprintf(outputFile, "<div class='code'>\n");
+
+    // Printing the remaining content as it is
+    for (int i = posn + 1; i < endIdx; i++) {
+        fprintf(outputFile, "%s\n", __CURRENT_FILE[i]);
+    }
+
+    // Printing the closing tag
+    fprintf(outputFile, "</div>\n");
+
+    return endIdx;
 }
 
 

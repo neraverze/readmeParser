@@ -54,7 +54,7 @@ int strip(char **buffer) {
 
 
 // Returns the number of first occurences of stick in line
-int firstOccurences(char *line, char stick) {
+int firstOccurences(char *line, char stick, int maxCap) {
     char c = line[0];
     int i = 0, counter = 0;
 
@@ -66,5 +66,8 @@ int firstOccurences(char *line, char stick) {
         break;
     }
 
+    if (maxCap)
+        return (counter > maxCap) ? maxCap : counter;
+        
     return counter;
 }

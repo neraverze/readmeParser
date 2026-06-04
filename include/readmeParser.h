@@ -67,6 +67,8 @@ void displayHelp();
 int strip(char**);
 int countHashes(char *);
 void encounterHashes(int, int);
+int firstOccurences(char*, char, int);
+int encounterCodeSnippets(int);
 
 // functions declared in files.c
 int checkInputFileExists(char *file);
