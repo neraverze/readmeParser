@@ -2,7 +2,7 @@
 
 // Memory allocation for the extern variables 
 char* __INPUT_FILE_NAME = NULL;
-char* __OUTPUT_FILE_NAME = NULL;
+char* __OUTPUT_FILE_NAME = "output.html";
 __uint128_t __INPUT_FILE_LENGTH = 0;
 
 

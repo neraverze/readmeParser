@@ -3,6 +3,27 @@
 char** __CURRENT_FILE = NULL;
 char* __TEMPLATE_FILE_NAME = "./static/template.html";
 fileData __TEMPLATE_FILE;
+FILE *outputFile;
+__uint128_t __OUTPUT_FILE_LENGTH;
+
+// Opening the output file and getting the startup data to get written
+void loadOutputFile() {
+    outputFile = fopen(__OUTPUT_FILE_NAME, "w");
+    if (!outputFile) 
+        printError(__MEMORY_OVERFLOWED);
+    
+    // Writting the contents
+    for (__uint128_t i = 0; i < __TEMPLATE_FILE.stop; i++)
+        fprintf(outputFile, "%s\n", __TEMPLATE_FILE.data[i]);
+    __OUTPUT_FILE_LENGTH = __TEMPLATE_FILE.stop;
+}
+
+void closeOutputFile() {
+    for (__uint128_t i = __TEMPLATE_FILE.stop; i < __TEMPLATE_FILE.length; i++)
+        fprintf(outputFile, "%s\n", __TEMPLATE_FILE.data[i]);
+    
+    fclose(outputFile);
+}
 
 // Read the template file and load line by line
 void loadTemplateFile() {

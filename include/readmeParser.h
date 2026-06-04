@@ -39,6 +39,9 @@ extern char* __INPUT_FILE_NAME;
 extern char* __OUTPUT_FILE_NAME;
 extern char* __TEMPLATE_FILE_NAME;
 
+extern FILE* outputFile;
+extern __uint128_t __OUTPUT_FILE_LENGTH;
+
 // Holds the file data that is given as input
 extern char** __CURRENT_FILE;
 
@@ -59,6 +62,7 @@ extern __uint128_t __INPUT_FILE_LENGTH;
 void convert();
 void printError(__ERROR_CODES);
 void displayHelp();
+int strip(char**);
 
 // functions declared in files.c
 int checkInputFileExists(char *file);
@@ -66,12 +70,15 @@ int checkFileType(char *file, __FILE_TYPES type);
 __FILE_TYPES fileType(char *file);
 __FILE_TYPES extensionType(char *location);
 char* positionOfExtension(char *name);
+void printLoadedFile(char**, __uint128_t);
+
+// Functions related to the loading of the files
 void loadInputFile();
 void unloadInputFile();
 void loadTemplateFile();
 void unloadTemplateFile();
-void printLoadedFile(char**, __uint128_t);
-int strip(char**);
+void loadOutputFile();
+void closeOutputFile();
 
 
 #endif
